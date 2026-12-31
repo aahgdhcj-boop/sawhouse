@@ -46,6 +46,13 @@ nav{margin:24px 0}.card{grid-column:1/-1;text-align:center;background:var(--card
 .link em{flex:none;font-style:normal;font-size:13px;font-weight:600;padding:6px 14px;border-radius:30px;background:var(--gold);color:var(--bg)}
 @keyframes spin{to{--a:360deg}}@keyframes sweep{60%,100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.link,.link::after,.link i{animation:none}}
+.frame{grid-column:1/-1;min-width:0;border:2px solid var(--gold);border-radius:20px;padding:12px;box-shadow:0 0 20px #e8cc8a33;text-align:center;background:#0c1622cc}
+.frame h2{margin:0 0 12px;color:var(--gold);font-size:20px}
+.six{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.six a{color:var(--text);text-decoration:none;font-size:12px;text-align:start}
+.six img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.six span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.six p,.six iframe{grid-column:1/-1}.six iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 </style></head><body><canvas id="fx" aria-hidden="true"></canvas><main>
 <div class="logo">Saw House</div><h1>وش تدوّر عليه؟</h1>
 <p>كل روابطي في مكان واحد. اختر من تحت.</p>
@@ -59,12 +66,20 @@ const L=[["https://www.tiktok.com/@sawyt1m","🎵","#fe2c55","تيك توك","@s
 ["https://www.instagram.com/sawyt_1?evlk=dXpsb3dlcmJzZjl4&utm_source=qr","📸","#d6249f","انستقرام","@sawyt_1","صوري ويومياتي."],
 ["https://chat.whatsapp.com/D7zS68GxSh17ErN7ccq6NT?s=cl&p=i&mlu=4&ilr=4&iam=2","💬","#25d366","قروب واتساب","انضم لنا","مجتمعنا للسوالف وآخر الأخبار."]];
 const links=(a=L)=>a.map((l,i)=>`<a class="link" href="${l[0].replace(/&/g,"&amp;")}" target="_blank" rel="noopener" style="--c:${l[2]};animation-delay:${i*.12}s"><i>${l[1]}</i><span><b>${l[3]}</b><bdi dir="ltr">${l[4]}</bdi><small>${l[5]}</small></span><em>افتح</em></a>`).join("");
-const V=[["https://www.tiktok.com/@sawyt1m","🎵","#fe2c55","فيديوهات تيك توك","@sawyt1m","شوف آخر المقاطع في حسابي."],["https://www.youtube.com/@SAWYT1M/videos","▶️","#ff0000","فيديوهات يوتيوب","@SAWYT1M","شوف أحدث الفيديوهات في قناتي."]];
 // الصق معرّف قناتك بين علامتي التنصيص (يبدأ بـ UC)
 const CHANNEL_ID="UCfmGLe1o4gZo4ejD8zSzWWw";
-const embeds=()=>(CHANNEL_ID?`<iframe title="يوتيوب" allowfullscreen style="grid-column:1/-1;width:100%;aspect-ratio:16/9;border:0;border-radius:18px" src="https://www.youtube.com/embed/videoseries?list=UU${CHANNEL_ID.slice(2)}"></iframe>`:"")+`<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@sawyt1m" data-unique-id="sawyt1m" data-embed-type="creator" style="grid-column:1/-1;width:100%;margin:0"><section><a href="https://www.tiktok.com/@sawyt1m">@sawyt1m</a></section></blockquote>`;
+const embeds=()=>`<section class="frame"><h2>فيديوهات اليوتيوب</h2><div class="six" id="yt"><p>جاري التحميل…</p></div></section><section class="frame"><h2>فيديوهات التيك توك</h2><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@sawyt1m" data-unique-id="sawyt1m" data-embed-type="creator" style="width:100%;min-width:0;margin:0"><section><a href="https://www.tiktok.com/@sawyt1m">@sawyt1m</a></section></blockquote></section>`;
+async function youtube(){const box=document.getElementById("yt");if(!box)return;
+try{const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+CHANNEL_ID;
+const r=await(await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed))).json();
+if(r.status!="ok"||!r.items.length)throw 0;box.textContent="";
+for(const v of r.items.slice(0,6)){const id=new URL(v.link).searchParams.get("v")||v.guid.split(":").pop();
+const a=document.createElement("a");a.href=v.link;a.target="_blank";a.rel="noopener";
+const img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";img.alt="";
+const t=document.createElement("span");t.textContent=v.title;a.append(img,t);box.append(a)}}
+catch(e){box.innerHTML=`<iframe title="يوتيوب" allowfullscreen src="https://www.youtube.com/embed/videoseries?list=UU${CHANNEL_ID.slice(2)}"></iframe>`}}
 const tiktok=()=>{const x=document.createElement("script");x.src="https://www.tiktok.com/embed.js";document.body.append(x)};
-S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{[...$("cats").children].forEach(x=>x.setAttribute("aria-pressed",x==b));$("grid").innerHTML=!i?links():i==1?links(V)+embeds():`<div class="card"><span>${s[1]}</span><h2>${s[0]}</h2><p>${s[2]}</p></div>`};$("cats").append(b);if(i==1)b.addEventListener("click",tiktok);if(!i)b.click()});
+S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{[...$("cats").children].forEach(x=>x.setAttribute("aria-pressed",x==b));$("grid").innerHTML=!i?links():i==1?embeds():`<div class="card"><span>${s[1]}</span><h2>${s[0]}</h2><p>${s[2]}</p></div>`};$("cats").append(b);if(i==1)(b.addEventListener("click",tiktok),b.addEventListener("click",youtube));if(!i)b.click()});
 const cv=$("fx"),g=cv.getContext("2d");let P=[];
 const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();onresize=size;
 const dot=(x,y,vx,vy,life)=>P.push({x,y,vx,vy,life,s:Math.random()*2+1});
