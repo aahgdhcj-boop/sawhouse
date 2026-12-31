@@ -1,0 +1,74 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saw House</title>
+<meta name="claude:search" content="Saw House is an Arabic personal link page. Visitors switch between profile, latest videos, live stream and shop sections. Dark navy and gold with animated particles.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1622;--card:#172942;--line:#4a4a3c;--gold:#e8cc8a;--text:#f2f4f7;--mute:#a7b2c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Alexandria,Tahoma,sans-serif;line-height:1.7}
+main{max-width:860px;margin:auto;padding:32px 16px;text-align:center}
+.logo{font-size:44px;font-weight:800;color:var(--gold);direction:ltr}
+h1{font-size:clamp(34px,9vw,60px);color:var(--gold);margin:8px 0}p{color:var(--mute);margin:6px 0}
+input{width:100%;max-width:600px;margin:20px 0;padding:16px 24px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--gold);padding:8px 18px}
+button[aria-pressed=true],.copy{background:var(--gold);color:var(--bg);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#count{text-align:start;margin:20px 4px 8px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;text-align:start;align-items:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+summary{cursor:pointer;list-style:none;font-weight:600}summary span{font-size:28px;display:block}
+pre{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--bg);padding:12px;border-radius:10px}
+body::before{content:"";position:fixed;inset:-30%;z-index:-2;background:radial-gradient(circle at 30% 30%,#e8cc8a26,transparent 35%),radial-gradient(circle at 70% 65%,#2f6fb055,transparent 40%);animation:drift 14s ease-in-out infinite alternate}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.logo{background:linear-gradient(100deg,#b8944f 30%,#fff8e6 50%,#b8944f 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+h1{animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+input{transition:.3s}input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 28px #e8cc8a66;transform:scale(1.02)}
+button{transition:.25s}button:hover{transform:translateY(-3px);box-shadow:0 6px 18px #e8cc8a44}button:active{transform:scale(.92)}
+details{animation:rise .6s both;transition:transform .2s,border-color .3s,box-shadow .3s;background-image:radial-gradient(circle at var(--x,50%) var(--y,-40%),#e8cc8a30,transparent 55%)}
+details:hover,details[open]{border-color:var(--gold);box-shadow:0 10px 30px #0008,0 0 18px #e8cc8a33}
+summary span{width:max-content;animation:float 3s ease-in-out infinite}
+details[open] pre{animation:rise .4s both}
+@keyframes drift{to{transform:translate(8%,6%) rotate(12deg)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.95)}}
+@keyframes float{50%{transform:translateY(-6px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}canvas{display:none}}
+nav{margin:24px 0}.card{grid-column:1/-1;text-align:center;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:32px 16px;animation:rise .5s both}.card span{font-size:56px;display:inline-block;animation:float 3s ease-in-out infinite}
+.link{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:linear-gradient(to left,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--text);text-decoration:none;animation:rise .5s both;transition:transform .2s,box-shadow .3s}
+.link:hover,.link:focus-visible{transform:translateY(-3px);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 40%,transparent)}.link:active{transform:scale(.97)}
+.link i{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;font-style:normal;background:color-mix(in srgb,var(--c) 30%,var(--bg));box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent);animation:float 3s ease-in-out infinite}
+.link span{display:flex;flex-direction:column;min-width:0}.link b{font-size:17px}.link bdi{color:var(--gold);font-size:13px;text-align:right}.link small{color:var(--mute);font-size:13px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.link{position:relative;overflow:hidden;border:2px solid transparent;padding:18px 14px;border-radius:28px 10px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 28%,var(--bg)),var(--card) 65%) padding-box,conic-gradient(from var(--a),var(--c),transparent 30%,var(--gold),transparent 70%,var(--c)) border-box;animation:rise .5s both,spin 4s linear infinite}
+.link::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff26,transparent);animation:sweep 3.5s ease-in-out infinite}
+.link span{flex:1}.link i{border-radius:50%;border:2px solid var(--c);width:62px;height:62px}
+.link em{flex:none;font-style:normal;font-size:13px;font-weight:600;padding:6px 14px;border-radius:30px;background:var(--gold);color:var(--bg)}
+@keyframes spin{to{--a:360deg}}@keyframes sweep{60%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.link,.link::after,.link i{animation:none}}
+</style></head><body><canvas id="fx" aria-hidden="true"></canvas><main>
+<div class="logo">Saw House</div><h1>وش تدوّر عليه؟</h1>
+<p>كل روابطي في مكان واحد. اختر من تحت.</p>
+<nav id="cats"></nav><div id="grid"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const S=[["ملفاتي الشخصية","👤","هنا بتنعرض ملفاتك وحساباتك."],["آخر الفيديوهات","🎬","هنا بتنعرض أحدث فيديوهاتك."],["البث","🔴","هنا بيظهر رابط البث المباشر."],["متجري","🛍️","هنا بتنعرض منتجاتك."]];
+const L=[["https://www.tiktok.com/@sawyt1m","🎵","#fe2c55","تيك توك","@sawyt1m","حسابي على تيك توك، تابع مقاطعي."],
+["https://www.youtube.com/@SAWYT1M","▶️","#ff0000","يوتيوب","@SAWYT1M","قناتي، اشترك وشوف فيديوهاتي."],
+["https://www.tiktok.com/@sawyt2m0?_r=1&_t=ZS-9C9T0gEcgxb","🎶","#25f4ee","تيك توك الثاني","@sawyt2m0","حسابي الثاني لمقاطع أكثر."],
+["https://www.instagram.com/sawyt_1?evlk=dXpsb3dlcmJzZjl4&utm_source=qr","📸","#d6249f","انستقرام","@sawyt_1","صوري ويومياتي."],
+["https://chat.whatsapp.com/D7zS68GxSh17ErN7ccq6NT?s=cl&p=i&mlu=4&ilr=4&iam=2","💬","#25d366","قروب واتساب","انضم لنا","مجتمعنا للسوالف وآخر الأخبار."]];
+const links=(a=L)=>a.map((l,i)=>`<a class="link" href="${l[0].replace(/&/g,"&amp;")}" target="_blank" rel="noopener" style="--c:${l[2]};animation-delay:${i*.12}s"><i>${l[1]}</i><span><b>${l[3]}</b><bdi dir="ltr">${l[4]}</bdi><small>${l[5]}</small></span><em>افتح</em></a>`).join("");
+const V=[["https://www.tiktok.com/@sawyt1m","🎵","#fe2c55","فيديوهات تيك توك","@sawyt1m","شوف آخر المقاطع في حسابي."],["https://www.youtube.com/@SAWYT1M/videos","▶️","#ff0000","فيديوهات يوتيوب","@SAWYT1M","شوف أحدث الفيديوهات في قناتي."]];
+// الصق معرّف قناتك بين علامتي التنصيص (يبدأ بـ UC)
+const CHANNEL_ID="UCfmGLe1o4gZo4ejD8zSzWWw";
+const embeds=()=>(CHANNEL_ID?`<iframe title="يوتيوب" allowfullscreen style="grid-column:1/-1;width:100%;aspect-ratio:16/9;border:0;border-radius:18px" src="https://www.youtube.com/embed/videoseries?list=UU${CHANNEL_ID.slice(2)}"></iframe>`:"")+`<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@sawyt1m" data-unique-id="sawyt1m" data-embed-type="creator" style="grid-column:1/-1;width:100%;margin:0"><section><a href="https://www.tiktok.com/@sawyt1m">@sawyt1m</a></section></blockquote>`;
+const tiktok=()=>{const x=document.createElement("script");x.src="https://www.tiktok.com/embed.js";document.body.append(x)};
+S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{[...$("cats").children].forEach(x=>x.setAttribute("aria-pressed",x==b));$("grid").innerHTML=!i?links():i==1?links(V)+embeds():`<div class="card"><span>${s[1]}</span><h2>${s[0]}</h2><p>${s[2]}</p></div>`};$("cats").append(b);if(i==1)b.addEventListener("click",tiktok);if(!i)b.click()});
+const cv=$("fx"),g=cv.getContext("2d");let P=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();onresize=size;
+const dot=(x,y,vx,vy,life)=>P.push({x,y,vx,vy,life,s:Math.random()*2+1});
+for(let i=0;i<60;i++)dot(Math.random()*innerWidth,Math.random()*innerHeight,0,-Math.random()*.5-.15,Infinity);
+addEventListener("pointerdown",e=>{for(let i=0;i<18;i++){const a=i/18*6.283;dot(e.clientX,e.clientY,Math.cos(a)*3,Math.sin(a)*3,35)}});
+(function loop(){g.clearRect(0,0,cv.width,cv.height);g.fillStyle="#e8cc8a";P=P.filter(p=>p.life-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.y<0&&p.life===Infinity)p.y=cv.height;g.globalAlpha=p.life===Infinity?.45:p.life/35;g.beginPath();g.arc(p.x,p.y,p.s,0,7);g.fill()}requestAnimationFrame(loop)})();
+</script></body></html>
